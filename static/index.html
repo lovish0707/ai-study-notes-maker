@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Study Notes Maker - Smart Summaries & Quizzes</title>
+    <meta name="description"
+        content="Transform your study material into concise AI-generated summaries and interactive quizzes. Upload PDFs or paste text to get started.">
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="background-animation">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+                <h1>AI Study Notes Maker</h1>
+            </div>
+            <p class="subtitle">Transform your study material with AI-powered summaries and quizzes</p>
+        </header>
+
+        <!-- Tab Navigation -->
+        <div class="tabs">
+            <button class="tab-button active" id="summary-tab" data-tab="summary">
+                <svg class="tab-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M9 5H7C5.89543 5 5 5.89543 5 7V19C5 20.1046 5.89543 21 7 21H17C18.1046 21 19 20.1046 19 19V7C19 5.89543 18.1046 5 17 5H15"
+                        stroke="currentColor" stroke-width="2" />
+                    <path d="M9 5C9 3.89543 9.89543 3 11 3H13C14.1046 3 15 3.89543 15 5V7H9V5Z" stroke="currentColor"
+                        stroke-width="2" />
+                    <path d="M9 12H15M9 16H15" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                Summary Generator
+            </button>
+            <button class="tab-button" id="quiz-tab" data-tab="quiz">
+                <svg class="tab-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+                    <path d="M12 16V12M12 8H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                Quiz Generator
+            </button>
+        </div>
+
+        <!-- Summary Tab Content -->
+        <div class="tab-content active" id="summary-content">
+            <div class="glass-card input-section">
+                <h2>📝 Enter Your Study Material</h2>
+
+                <!-- File Upload -->
+                <div class="upload-area" id="upload-area-summary">
+                    <input type="file" id="file-input-summary" accept=".pdf,.txt" hidden>
+                    <label for="file-input-summary" class="upload-label">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M21 15V19C21 20.1046 20.1046 21 19 21H5C3.89543 21 3 20.1046 3 19V15"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                            <path d="M17 8L12 3M12 3L7 8M12 3V15" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <span class="upload-text">Upload PDF or TXT file</span>
+                        <span class="upload-hint">or drag and drop here</span>
+                    </label>
+                </div>
+
+                <div class="divider">
+                    <span>OR</span>
+                </div>
+
+                <!-- Text Input -->
+                <textarea id="input-text-summary" class="text-input"
+                    placeholder="Paste your study materials, lecture notes, or textbook content here. Our AI will generate a concise and structured summary for you..."
+                    rows="8"></textarea>
+
+                <button class="btn-primary" id="generate-summary-btn">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    Generate Summary
+                </button>
+            </div>
+
+            <!-- Summary Output -->
+            <div class="glass-card output-section hidden" id="summary-output-section">
+                <div class="output-header">
+                    <h2>✨ AI-Generated Summary</h2>
+                    <button class="btn-secondary" id="copy-summary-btn">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" stroke-width="2" />
+                            <path
+                                d="M5 15H4C2.89543 15 2 14.1046 2 13V4C2 2.89543 2.89543 2 4 2H13C14.1046 2 15 2.89543 15 4V5"
+                                stroke="currentColor" stroke-width="2" />
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <div class="summary-content" id="summary-result"></div>
+            </div>
+        </div>
+
+        <!-- Quiz Tab Content -->
+        <div class="tab-content" id="quiz-content">
+            <div class="glass-card input-section">
+                <h2>🎯 Enter Study Material for Quiz</h2>
+
+                <!-- File Upload -->
+                <div class="upload-area" id="upload-area-quiz">
+                    <input type="file" id="file-input-quiz" accept=".pdf,.txt" hidden>
+                    <label for="file-input-quiz" class="upload-label">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M21 15V19C21 20.1046 20.1046 21 19 21H5C3.89543 21 3 20.1046 3 19V15"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                            <path d="M17 8L12 3M12 3L7 8M12 3V15" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <span class="upload-text">Upload PDF or TXT file</span>
+                        <span class="upload-hint">or drag and drop here</span>
+                    </label>
+                </div>
+
+                <div class="divider">
+                    <span>OR</span>
+                </div>
+
+                <!-- Text Input -->
+                <textarea id="input-text-quiz" class="text-input"
+                    placeholder="Paste or type your study material here. The AI will generate 5 multiple-choice questions to test your understanding..."
+                    rows="8"></textarea>
+
+                <button class="btn-primary" id="generate-quiz-btn">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    Generate Quiz
+                </button>
+            </div>
+
+            <!-- Quiz Output -->
+            <div class="glass-card output-section hidden" id="quiz-output-section">
+                <div class="quiz-header">
+                    <h2>🎯 Your AI-Generated Quiz</h2>
+                    <div class="quiz-score hidden" id="quiz-score">Score: <span id="score-value">0</span>/5</div>
+                </div>
+                <div class="quiz-container" id="quiz-container"></div>
+                <button class="btn-primary hidden" id="submit-quiz-btn">Submit Quiz</button>
+                <button class="btn-secondary hidden" id="retry-quiz-btn">Try New Quiz</button>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay hidden" id="loading-overlay">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">AI is working its magic...</p>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>
